@@ -1,0 +1,14 @@
+# 生成物
+dist/
+node_modules/
+
+# Android 构建产物与本地配置
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/index.html
+
+# 签名材料绝不进仓库（CI 走 GitHub Secrets）
+*.keystore
+*.jks

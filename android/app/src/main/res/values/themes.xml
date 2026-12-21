@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 无 ActionBar 全屏牌桌，底色与游戏背景一致避免启动白闪 -->
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0b1410</item>
+        <item name="android:statusBarColor">#0b1410</item>
+        <item name="android:navigationBarColor">#0b1410</item>
+    </style>
+</resources>

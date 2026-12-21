@@ -1,0 +1,2 @@
+# 构建前把单文件版拷到这里：npm run build:single && cp dist/index.html android/app/src/main/assets/
+# index.html 本身不进仓库（见 .gitignore），避免与根目录源码重复
