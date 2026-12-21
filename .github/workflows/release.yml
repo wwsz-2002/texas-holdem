@@ -1,0 +1,111 @@
+name: Release
+
+# 推 v* tag 自动发版：测试 -> 单文件打包 -> Gradle 构建 -> 签名验证 -> 建 Release 挂 APK
+# 签名走 GitHub Secrets（KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD），
+# 配置方法见 README。未配置 secrets 时出 debug 包并在日志与 Release 说明中标注，
+# debug 包签名与正式版不同，不能覆盖安装正式版。
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 单元测试
+        run: npm test
+
+      - name: 打包单文件并放入 Android assets
+        run: |
+          npm run build:single
+          cp dist/index.html android/app/src/main/assets/index.html
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: 解析版本号
+        id: ver
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION"
+          PATCH="${PATCH:-0}"
+          CODE=$((MAJOR * 1000 + MINOR * 10 + PATCH))
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "版本 $VERSION (versionCode $CODE)"
+
+      - name: 准备签名 keystore（有 secrets 才执行）
+        if: env.KEYSTORE_BASE64 != ''
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: 构建 APK
+        id: build
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            gradle -p android assembleRelease \
+              -PversionName="${{ steps.ver.outputs.version }}" \
+              -PversionCode="${{ steps.ver.outputs.code }}"
+            APK=$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)
+            OUT="texas-holdem-${{ steps.ver.outputs.tag }}.apk"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::未配置签名 secrets，构建 debug 包（不能覆盖安装正式版）。配置方法见 README。"
+            gradle -p android assembleDebug \
+              -PversionName="${{ steps.ver.outputs.version }}" \
+              -PversionCode="${{ steps.ver.outputs.code }}"
+            APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -1)
+            OUT="texas-holdem-${{ steps.ver.outputs.tag }}-debug.apk"
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+          cp "$APK" "$OUT"
+          echo "apk=$OUT" >> "$GITHUB_OUTPUT"
+          ls -lh "$OUT"
+
+      - name: 签名与对齐验证（官方工具，坏包教训：不验不发）
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BUILD_TOOLS"
+          "$BUILD_TOOLS/zipalign" -c -v 4 "${{ steps.build.outputs.apk }}"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "${{ steps.build.outputs.apk }}"
+          "$BUILD_TOOLS/aapt" dump badging "${{ steps.build.outputs.apk }}" | head -3
+
+      - name: 创建 Release 并上传 APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.ver.outputs.tag }}"
+          APK="${{ steps.build.outputs.apk }}"
+          if [ "${{ steps.build.outputs.signed }}" = "true" ]; then
+            NOTES="正式签名包，可覆盖安装旧版（同签名，存档保留）。"
+          else
+            NOTES="⚠️ 未配置签名 secrets，本包为 debug 签名，不能覆盖安装正式版。配置 secrets 后重新推 tag 可出正式包。"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --title "德州扑克 $TAG" --notes "$NOTES"
+          fi
