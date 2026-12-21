@@ -5,7 +5,7 @@ import { dirname } from 'node:path';
 
 const out = process.argv[2] || 'dist/index.html';
 let html = readFileSync('index.html', 'utf8');
-for (const name of ['cards', 'pots', 'ai-params']) {
+for (const name of ['cards', 'pots', 'ai-params', 'ai']) {
   const tag = `<script src="src/engine/${name}.js"></script>`;
   if (!html.includes(tag)) throw new Error(`index.html 里找不到 ${tag}`);
   const code = readFileSync(`src/engine/${name}.js`, 'utf8');

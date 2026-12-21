@@ -4,7 +4,8 @@
   "private": true,
   "description": "单文件 HTML 德州扑克游戏，引擎模块在 src/engine/",
   "scripts": {
-    "test": "node --test test/cards.test.js test/pots.test.js test/ai-params.test.js",
-    "build:single": "node scripts/build-single.mjs"
+    "test": "node --test test/cards.test.js test/pots.test.js test/ai-params.test.js test/ai.test.js",
+    "build:single": "node scripts/build-single.mjs",
+    "simulate": "node scripts/simulate.mjs"
   }
 }
