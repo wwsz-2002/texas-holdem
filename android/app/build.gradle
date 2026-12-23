@@ -2,9 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
-// 版本：默认与 v1.4 Release 对齐；CI 发版时用 -PversionName / -PversionCode 按 tag 覆盖
-def appVersionName = project.findProperty('versionName') ?: '1.4'
-def appVersionCode = (project.findProperty('versionCode') ?: '4') as Integer
+// 版本：默认与 v1.5 对齐；CI 发版时用 -PversionName / -PversionCode 按 tag 覆盖
+def appVersionName = project.findProperty('versionName') ?: '1.5'
+def appVersionCode = (project.findProperty('versionCode') ?: '5') as Integer
 
 // 签名：keystore 不进仓库。CI 从 GitHub Secrets 解码后通过环境变量传入；
 // 本地构建可同样设置这四个环境变量。未设置时 release 包不签名（CI 会改出 debug 包）。

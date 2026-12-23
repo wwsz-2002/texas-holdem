@@ -468,36 +468,18 @@
     transition: opacity 0.25s;
   }
 
-  .seat[data-pos="0"] {
-    bottom: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 10px;
-  }
-
-  .seat[data-pos="1"] {
-    left: -10px;
-    top: 56%;
-    transform: translateY(-50%);
-  }
-
-  .seat[data-pos="2"] {
-    left: 16%;
-    top: -18px;
-  }
-
-  .seat[data-pos="3"] {
-    right: 16%;
-    top: -18px;
-  }
-
-  .seat[data-pos="4"] {
-    right: -10px;
-    top: 56%;
-    transform: translateY(-50%);
-  }
+  /* 9-max round table: hero bottom center, 8 bots around the ellipse.
+     Coordinates are seat centers (% of felt); portrait overrides below. */
+  .seat { transform: translate(-50%, -50%); }
+  .seat[data-pos="0"] { left: 50%; top: 93%; flex-direction: row; align-items: flex-end; gap: 10px; }
+  .seat[data-pos="1"] { left: 19%; top: 87%; }
+  .seat[data-pos="2"] { left: 6.5%; top: 60%; }
+  .seat[data-pos="3"] { left: 10%; top: 27%; }
+  .seat[data-pos="4"] { left: 30%; top: 9%; }
+  .seat[data-pos="5"] { left: 70%; top: 9%; }
+  .seat[data-pos="6"] { left: 90%; top: 27%; }
+  .seat[data-pos="7"] { left: 93.5%; top: 60%; }
+  .seat[data-pos="8"] { left: 81%; top: 87%; }
 
   .seat-card {
     position: relative;
@@ -507,8 +489,8 @@
     background: rgba(11, 19, 15, 0.9);
     border: 1.5px solid rgba(255, 255, 255, 0.18);
     border-radius: 12px;
-    padding: 6px 10px;
-    min-width: 132px;
+    padding: 5px 8px;
+    min-width: 108px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
   }
@@ -535,8 +517,8 @@
   }
 
   .avatar {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -713,11 +695,16 @@
     display: inline-flex;
   }
 
-  .bet-chip[data-bet-pos="0"] { bottom: 20%; left: 50%; transform: translateX(-50%); }
-  .bet-chip[data-bet-pos="1"] { left: 19%; top: 58%; transform: translateY(-50%); }
-  .bet-chip[data-bet-pos="2"] { left: 26%; top: 26%; }
-  .bet-chip[data-bet-pos="3"] { right: 26%; top: 26%; }
-  .bet-chip[data-bet-pos="4"] { right: 19%; top: 58%; transform: translateY(-50%); }
+  .bet-chip { transform: translate(-50%, -50%); }
+  .bet-chip[data-bet-pos="0"] { left: 50%; top: 76%; }
+  .bet-chip[data-bet-pos="1"] { left: 30%; top: 74%; }
+  .bet-chip[data-bet-pos="2"] { left: 19%; top: 58%; }
+  .bet-chip[data-bet-pos="3"] { left: 22%; top: 34%; }
+  .bet-chip[data-bet-pos="4"] { left: 35%; top: 30%; }
+  .bet-chip[data-bet-pos="5"] { left: 65%; top: 30%; }
+  .bet-chip[data-bet-pos="6"] { left: 78%; top: 34%; }
+  .bet-chip[data-bet-pos="7"] { left: 81%; top: 58%; }
+  .bet-chip[data-bet-pos="8"] { left: 70%; top: 74%; }
 
   /* Action Log Sidebar (Desktop) */
   .log-panel {
@@ -1010,7 +997,7 @@
   }
 
   .seat-bet-mobile {
-    display: none;
+    display: none !important;
     align-items: center;
     gap: 3px;
     background: rgba(8, 16, 12, 0.8);
@@ -1062,10 +1049,10 @@
 
   @media (max-width: 640px) {
     :root {
-      --card-w: clamp(40px, 12.2vw, 52px);
-      --card-h: clamp(58px, 17.5vw, 74px);
-      --card-sm-w: 28px;
-      --card-sm-h: 40px;
+      --card-w: clamp(38px, 11.5vw, 48px);
+      --card-h: clamp(54px, 16.5vw, 68px);
+      --card-sm-w: 24px;
+      --card-sm-h: 34px;
     }
 
     .kbd-hint {
@@ -1106,50 +1093,30 @@
     }
 
     .table-outer {
-      border-radius: 40px;
-      padding: 7px;
+      border-radius: 120px;
+      padding: 8px;
       height: 100%;
       max-height: 100%;
-      display: flex;
     }
 
     .table-felt {
-      border-radius: 33px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto 1fr auto;
-      grid-template-areas:
-        "seat2 seat3"
-        "seat1 seat4"
-        "center center"
-        "seat0 seat0";
-      align-items: center;
-      justify-items: center;
-      gap: 6px 8px;
-      padding: 12px 10px 10px;
-      overflow: hidden;
+      border-radius: 112px;
+      overflow: visible;
     }
 
     .table-felt::before {
       inset: 6px;
-      border-radius: 30px;
+      border-radius: 106px;
     }
 
     .table-felt::after {
       display: none;
     }
 
-    /* Reset absolute positioning inside grid */
     .table-center {
-      position: static;
-      transform: none;
-      grid-area: center;
-      width: 100%;
-      max-width: 100%;
+      top: 47%;
+      width: 86%;
       gap: 6px;
-      padding: 2px 0;
-      pointer-events: auto;
-      justify-content: center;
     }
 
     .community-cards {
@@ -1157,6 +1124,27 @@
       width: 100%;
       justify-content: center;
     }
+
+    /* Portrait seat centers on the tall ellipse */
+    .seat[data-pos="0"] { left: 50%; top: 94%; }
+    .seat[data-pos="1"] { left: 16%; top: 81%; }
+    .seat[data-pos="2"] { left: 14.5%; top: 59%; }
+    .seat[data-pos="3"] { left: 16%; top: 35%; }
+    .seat[data-pos="4"] { left: 31%; top: 12%; }
+    .seat[data-pos="5"] { left: 69%; top: 12%; }
+    .seat[data-pos="6"] { left: 84%; top: 35%; }
+    .seat[data-pos="7"] { left: 85.5%; top: 59%; }
+    .seat[data-pos="8"] { left: 84%; top: 81%; }
+
+    .bet-chip[data-bet-pos="0"] { left: 50%; top: 79%; }
+    .bet-chip[data-bet-pos="1"] { left: 29%; top: 75%; }
+    .bet-chip[data-bet-pos="2"] { left: 27%; top: 59%; }
+    .bet-chip[data-bet-pos="3"] { left: 29%; top: 40%; }
+    .bet-chip[data-bet-pos="4"] { left: 38%; top: 25%; }
+    .bet-chip[data-bet-pos="5"] { left: 62%; top: 25%; }
+    .bet-chip[data-bet-pos="6"] { left: 71%; top: 40%; }
+    .bet-chip[data-bet-pos="7"] { left: 73%; top: 59%; }
+    .bet-chip[data-bet-pos="8"] { left: 71%; top: 75%; }
 
     .card-corner { font-size: 11.5px; }
     .card-corner .suit-mini { font-size: 8.5px; }
@@ -1167,45 +1155,20 @@
     .card.sm .card-center-suit { font-size: 12px; }
     .card.back.sm::after { inset: 2.5px; }
 
-    .seat {
-      position: static !important;
-      transform: none !important;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      width: 100%;
-      max-width: 160px;
-    }
-
-    .seat[data-pos="0"] {
-      grid-area: seat0;
-      max-width: 100%;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding-top: 0;
-    }
-
-    .seat[data-pos="1"] { grid-area: seat1; }
-    .seat[data-pos="2"] { grid-area: seat2; }
-    .seat[data-pos="3"] { grid-area: seat3; }
-    .seat[data-pos="4"] { grid-area: seat4; }
-
     .seat-card {
-      min-width: 104px;
-      max-width: 142px;
-      width: 100%;
-      padding: 5px 7px;
-      gap: 6px;
+      min-width: 88px;
+      padding: 4px 6px;
+      gap: 5px;
       border-radius: 10px;
     }
 
     .seat[data-pos="0"] .seat-card {
-      max-width: 170px;
+      min-width: 104px;
       justify-content: center;
     }
+
+    .seat { gap: 2px; }
+    .hole-cards { gap: 2px; }
 
     .pos-badges {
       top: -8px;
@@ -1255,9 +1218,9 @@
       font-size: 11.5px;
     }
 
-    /* Hide absolute felt bet chips on mobile portrait; show inline bet chip inside seat */
     .bet-chip {
-      display: none !important;
+      font-size: 10px;
+      padding: 1px 6px;
     }
 
     .seat-bet-mobile.has-bet {
@@ -1318,6 +1281,52 @@
       justify-content: space-between;
     }
   }
+
+  /* Landscape phones: wide ellipse table, compact chrome so the felt fits */
+  @media (orientation: landscape) and (max-height: 520px) {
+    :root {
+      --card-w: 44px;
+      --card-h: 62px;
+      --card-sm-w: 26px;
+      --card-sm-h: 37px;
+    }
+    .topbar { padding: 4px 10px; }
+    .brand-icon { width: 22px; height: 22px; font-size: 13px; }
+    .brand-title { font-size: 13px; }
+    .icon-btn { padding: 3px 8px; font-size: 11px; }
+    .pill { padding: 2px 8px; font-size: 11px; }
+    .main-area { padding: 4px 10px 2px; }
+    .table-outer { height: 100%; max-height: 100%; max-width: 980px; border-radius: 160px; padding: 10px; }
+    .table-felt { border-radius: 150px; }
+    .table-felt::before { inset: 8px; border-radius: 142px; }
+    .table-felt::after { display: none; }
+    .table-center { top: 50%; width: 56%; gap: 4px; }
+    .community-cards { gap: 5px; }
+    .seat { gap: 2px; }
+    .seat-card { min-width: 96px; padding: 3px 7px; gap: 6px; border-radius: 10px; }
+    .seat[data-pos="0"] .seat-card { min-width: 108px; }
+    .avatar { width: 24px; height: 24px; font-size: 11px; }
+    .seat-name { font-size: 11.5px; }
+    .style-tag { font-size: 9px; padding: 0 4px; }
+    .seat-chips { font-size: 11px; }
+    .action-bar { padding: 5px 10px calc(5px + env(safe-area-inset-bottom, 0px)); gap: 5px; }
+    .act-btn { padding: 7px 18px; font-size: 13px; min-width: 96px; }
+    .status-msg { min-height: 30px; font-size: 12px; }
+    .raise-panel { padding: 5px 10px; }
+    .home-card { padding: 16px 22px 14px; }
+    .home-title { font-size: 24px; }
+    .home-sub { margin-bottom: 12px; }
+    .diff-wrap { margin-bottom: 10px; }
+    .home-btn { padding: 9px 16px; font-size: 15px; }
+    .log-panel { top: 40px; bottom: 70px; }
+    .seat[data-pos="0"] { top: 87%; }
+    .seat[data-pos="1"] { top: 83%; }
+    .seat[data-pos="8"] { top: 83%; }
+    .seat[data-pos="4"] { top: 14%; }
+    .seat[data-pos="5"] { top: 14%; }
+    .bet-chip[data-bet-pos="0"] { left: 43%; top: 70%; }
+  }
+
   /* Home Screen Overlay */
   .home-screen {
     position: fixed;
@@ -1603,6 +1612,10 @@
           <div class="bet-chip" data-bet-pos="2" id="betChip2"></div>
           <div class="bet-chip" data-bet-pos="3" id="betChip3"></div>
           <div class="bet-chip" data-bet-pos="4" id="betChip4"></div>
+          <div class="bet-chip" data-bet-pos="5" id="betChip5"></div>
+          <div class="bet-chip" data-bet-pos="6" id="betChip6"></div>
+          <div class="bet-chip" data-bet-pos="7" id="betChip7"></div>
+          <div class="bet-chip" data-bet-pos="8" id="betChip8"></div>
 
           <!-- Seats -->
           <div class="seat" data-pos="0" id="seat0"></div>
@@ -1610,6 +1623,10 @@
           <div class="seat" data-pos="2" id="seat2"></div>
           <div class="seat" data-pos="3" id="seat3"></div>
           <div class="seat" data-pos="4" id="seat4"></div>
+          <div class="seat" data-pos="5" id="seat5"></div>
+          <div class="seat" data-pos="6" id="seat6"></div>
+          <div class="seat" data-pos="7" id="seat7"></div>
+          <div class="seat" data-pos="8" id="seat8"></div>
         </div>
       </div>
     </section>
@@ -1674,7 +1691,7 @@
       <div class="home-mini-card right"><span>K</span><span>♥</span></div>
     </div>
     <h1 class="home-title">德州扑克</h1>
-    <div class="home-sub">5人桌 · 盲注 50/100 · 智能 AI 对战</div>
+    <div class="home-sub">9人圆桌 · 盲注 50/100 · 智能 AI 对战</div>
     <div class="diff-wrap">
       <div class="diff-pills" role="radiogroup" aria-label="游戏难度">
         <button class="diff-pill active" data-diff="easy" type="button">休闲桌</button>
@@ -1758,21 +1775,27 @@
   const SEAT_CONFIG = [
     { id: 0, name: '我', style: '玩家', styleKey: 'human', avatar: '我', color: '#2b7a58', isHuman: true },
     { id: 1, name: '林稳', style: '紧凶', styleKey: 'tag', avatar: '林', color: '#3b5b92', isHuman: false },
-    { id: 2, name: '阿狂', style: '偷鸡', styleKey: 'lag', avatar: '狂', color: '#a83c3c', isHuman: false },
+    { id: 2, name: '阿狂', style: '松浪', styleKey: 'lag', avatar: '狂', color: '#a83c3c', isHuman: false },
     { id: 3, name: '小棉', style: '跟注站', styleKey: 'station', avatar: '棉', color: '#8f5f2e', isHuman: false },
-    { id: 4, name: '老陈', style: '老狐狸', styleKey: 'balanced', avatar: '陈', color: '#5c4b8a', isHuman: false }
+    { id: 4, name: '老陈', style: '老狐狸', styleKey: 'balanced', avatar: '陈', color: '#5c4b8a', isHuman: false },
+    { id: 5, name: '阿石', style: '岩石', styleKey: 'nit', avatar: '石', color: '#4a5568', isHuman: false },
+    { id: 6, name: '闪电', style: '诈唬狂', styleKey: 'maniac', avatar: '闪', color: '#b7791f', isHuman: false },
+    { id: 7, name: '小狐', style: '陷阱', styleKey: 'trapper', avatar: '狐', color: '#9c4221', isHuman: false },
+    { id: 8, name: '大炮', style: '重炮', styleKey: 'power', avatar: '炮', color: '#744210', isHuman: false }
   ];
 
   // Replacement bots: each has its own archetype/strategy params (see getArchetypeParams)
   const BOT_POOL = [
-    { name: '阿石', style: '超紧', styleKey: 'nit', avatar: '石', color: '#4a5568' },
-    { name: '闪电', style: '疯狂', styleKey: 'maniac', avatar: '闪', color: '#b7791f' },
-    { name: '小狐', style: '陷阱', styleKey: 'trapper', avatar: '狐', color: '#9c4221' },
-    { name: '大炮', style: '重炮', styleKey: 'power', avatar: '炮', color: '#744210' },
     { name: '随缘', style: '随机', styleKey: 'random', avatar: '缘', color: '#276749' },
     { name: '铁壁', style: '防守', styleKey: 'defender', avatar: '壁', color: '#2c5282' },
     { name: '夜枭', style: '夜猫', styleKey: 'balanced', avatar: '枭', color: '#553c9a' },
-    { name: '小鱼', style: '娱乐', styleKey: 'station', avatar: '鱼', color: '#2b6cb0' }
+    { name: '小鱼', style: '娱乐', styleKey: 'station', avatar: '鱼', color: '#2b6cb0' },
+    { name: '阿豹', style: '松浪', styleKey: 'lag', avatar: '豹', color: '#975a16' },
+    { name: '静水', style: '紧凶', styleKey: 'tag', avatar: '静', color: '#2a4365' },
+    { name: '老姜', style: '陷阱', styleKey: 'trapper', avatar: '姜', color: '#7b341e' },
+    { name: '旋风', style: '诈唬狂', styleKey: 'maniac', avatar: '旋', color: '#9b2c2c' },
+    { name: '泰山', style: '岩石', styleKey: 'nit', avatar: '泰', color: '#3c4a3a' },
+    { name: '算盘', style: '老狐狸', styleKey: 'balanced', avatar: '算', color: '#44337a' }
   ];
 
   /* ==================== Sound Engine (Web Audio API) ==================== */
@@ -2781,7 +2804,7 @@
             </div>
             <div class="seat-chips">${(!p.isHuman && p.chips === 0 && p.respawnAtHand != null)
               ? `等待新玩家 · 约${Math.max(1, p.respawnAtHand - state.handNumber)}局后`
-              : p.chips.toLocaleString()}</div>
+              : p.chips.toLocaleString('en-US')}</div>
           </div>
           <div class="action-pill ${actionCls}${pillShow}">${p.lastAction}</div>
         </div>
@@ -2996,7 +3019,7 @@
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return null;
       const data = JSON.parse(raw);
-      if (!data || data.v !== 1 || !Array.isArray(data.players) || data.players.length !== SEAT_CONFIG.length) {
+      if (!data || data.v !== 1 || !Array.isArray(data.players) || (data.players.length !== SEAT_CONFIG.length && data.players.length !== 5)) {
         return null;
       }
       return data;
@@ -3135,9 +3158,9 @@
       p.respawnAtHand = typeof sp.respawnAtHand === 'number' ? sp.respawnAtHand : null;
       p.chips = typeof sp.chips === 'number' ? sp.chips : STARTING_CHIPS;
       p.hole = Array.isArray(sp.hole) ? sp.hole : [];
-      p.folded = !!sp.folded;
-      p.allIn = !!sp.allIn;
       p.inHand = !!sp.inHand;
+      p.folded = sp.folded != null ? !!sp.folded : !p.inHand;
+      p.allIn = !!sp.allIn;
       p.streetBet = sp.streetBet || 0;
       p.totalBet = sp.totalBet || 0;
       p.lastAction = sp.lastAction || '';

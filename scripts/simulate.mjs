@@ -1,6 +1,6 @@
 // 机器人互打模拟：无 UI 跑 N 手牌，统计各原型盈亏
 // 用法: node scripts/simulate.mjs [手数=2000] [难度=hard] [种子=1]
-// 每手 5 人桌，从 10 种原型中轮换选 5 个；每手筹码重置 10000（现金桌口径），
+// 每手 9 人桌，从 10 种原型中轮换选 9 个；每手筹码重置 10000（现金桌口径），
 // 盈亏按 bb/100 统计。对手统计跨手累计（与游戏内 opponentStats 一致）。
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -49,10 +49,10 @@ function shuffle(deck) {
 
 function playHand(handNo) {
   const offset = handNo % ARCHETYPES.length;
-  const seats = [0, 1, 2, 3, 4].map(i => ARCHETYPES[(offset + i * 2) % ARCHETYPES.length]);
-  const dealerSeat = handNo % 5;
-  const sbSeat = (dealerSeat + 1) % 5;
-  const bbSeat = (dealerSeat + 2) % 5;
+  const seats = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => ARCHETYPES[(offset + i) % ARCHETYPES.length]);
+  const dealerSeat = handNo % 9;
+  const sbSeat = (dealerSeat + 1) % 9;
+  const bbSeat = (dealerSeat + 2) % 9;
   const deck = shuffle(Cards.createDeck());
   let deckIdx = 0;
   const players = seats.map((styleKey, id) => ({
@@ -163,8 +163,8 @@ function playHand(handNo) {
     while (st.toAct.size > 0 && alive().length > 1) {
       if (++guard > 500) throw new Error('betting round guard');
       let seat = -1;
-      for (let k = 0; k < 5; k++) {
-        const cand = (cursor + k) % 5;
+      for (let k = 0; k < 9; k++) {
+        const cand = (cursor + k) % 9;
         if (st.toAct.has(cand) && !players[cand].folded && !players[cand].allIn) { seat = cand; break; }
       }
       if (seat === -1) break;
@@ -177,7 +177,7 @@ function playHand(handNo) {
         dealerSeat, sbSeat, bbSeat, pot: totalPot(), bounds: boundsOf(p), rng
       });
       apply(seat, decision.action, decision.amount);
-      cursor = (seat + 1) % 5;
+      cursor = (seat + 1) % 9;
     }
   }
 
@@ -197,7 +197,7 @@ function playHand(handNo) {
       while (st.community.length < 5) st.community.push(deck[deckIdx++]);
       break;
     }
-    bettingRound(si === 0 ? (bbSeat + 1) % 5 : sbSeat);
+    bettingRound(si === 0 ? (bbSeat + 1) % 9 : sbSeat);
     if (alive().length <= 1) break;
     if (canAct().length <= 1) {
       while (st.community.length < 5) st.community.push(deck[deckIdx++]);
@@ -238,7 +238,7 @@ const t0 = Date.now();
 for (let h = 0; h < HANDS; h++) playHand(h);
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
 
-console.log(`模拟 ${HANDS} 手（5 人桌轮换原型，难度 ${DIFFICULTY}，种子 ${SEED}，耗时 ${secs}s）`);
+console.log(`模拟 ${HANDS} 手（9 人桌轮换原型，难度 ${DIFFICULTY}，种子 ${SEED}，耗时 ${secs}s）`);
 console.log('原型        手数    盈亏(筹码)   bb/100   胜率');
 for (const a of ARCHETYPES) {
   const r = result[a];

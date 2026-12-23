@@ -41,3 +41,30 @@ test('相同资格的相邻层合并', () => {
   assert.deepEqual(pots[0], { amount: 200, eligible: [0, 1] });
   assert.deepEqual(pots[1], { amount: 200, eligible: [1] });
 });
+
+test('9 人多方全下：多层边池资格与总额守恒', () => {
+  // 9 人桌：三人短码全下、两人中码、一人深码、其余弃牌/跟注
+  const players = [
+    P(0, 500),                    // 全下 500
+    P(1, 1500),                   // 全下 1500
+    P(2, 1500, { folded: true }), // 跟到 1500 后弃牌，筹码留池
+    P(3, 4000),                   // 全下 4000
+    P(4, 4000),
+    P(5, 10000),                  // 深码跟满
+    P(6, 100, { folded: true }),  // 只下了盲注就弃
+    P(7, 0),                      // 未入池
+    P(8, 500, { folded: true }),  // 跟 500 后弃牌
+  ];
+  const pots = computePots(players);
+  const totalBet = players.reduce((sum, x) => sum + x.totalBet, 0);
+  assert.equal(pots.reduce((sum, x) => sum + x.amount, 0), totalBet);
+  // 主池（0-500 两层同资格合并）：8 人贡献首 100 + 7 人贡献 100-500 = 800+2800
+  assert.deepEqual(pots[0], { amount: 3600, eligible: [0, 1, 3, 4, 5] });
+  // 500-1500 层：5 人 × 1000（含跟到 1500 后弃牌者）
+  assert.deepEqual(pots[1], { amount: 5000, eligible: [1, 3, 4, 5] });
+  // 1500-4000 层：3 人 × 2500
+  assert.deepEqual(pots[2], { amount: 7500, eligible: [3, 4, 5] });
+  // 4000-10000 层：只有深码一人，等于退回未跟部分
+  assert.deepEqual(pots[3], { amount: 6000, eligible: [5] });
+  assert.equal(pots.length, 4);
+});

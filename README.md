@@ -6,13 +6,15 @@ HTML 德州扑克游戏，浏览器打开 `index.html` 即可玩，也可打包�
 
 ## 玩法
 
-- 你 + 4 个 AI 机器人同桌，机器人各有独立策略（紧凶、偷鸡、跟注站、老狐狸等）
-- 机器人被淘汰后座位空 2–5 局，随后从 8 人池随机抽取带独立策略的新机器人加入
+- 你 + 8 个 AI 机器人同桌（9 人圆桌），机器人各有独立策略（紧凶、松浪、跟注站、老狐狸、岩石、诈唬狂、陷阱、重炮）
+- 横屏竖屏均可游玩，旋转屏幕牌局状态不丢
+- 机器人被淘汰后座位空 2–5 局，随后从 10 人池随机抽取带独立策略的新机器人加入
 - 电脑出牌速度四档可调（慢速 / 正常 / 快速 / 极速），设置会保存
 - 筹码与牌局状态自动存档（localStorage）
 
 ## 版本
 
+- v1.5：9 人圆桌（8 个不同性格机器人）、横竖屏自适应布局
 - v1.4：增量渲染修复牌桌闪烁、四档速度、机器人淘汰轮换
 
 ## 项目结构
@@ -51,7 +53,7 @@ gradle -p android assembleDebug        # debug 包
 gradle -p android assembleRelease      # release 包（签名见下）
 ```
 
-`assets/index.html` 是生成物，不进仓库。版本号默认 `versionCode 4 / versionName 1.4`，
+`assets/index.html` 是生成物，不进仓库。版本号默认 `versionCode 5 / versionName 1.5`，
 可用 `-PversionName=x.y -PversionCode=n` 覆盖（CI 按 tag 自动算）。
 
 ### 签名
